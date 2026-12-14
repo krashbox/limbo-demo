@@ -1,4 +1,7 @@
-# Limbo demo 0.2 (web build)
+# Hell Is Other Gamblers: Limbo 0.3
 
-Godot 4.7.2 single-thread web export (GL Compatibility) of the Limbo demo for Hell Is Other Gamblers.
-Click the game to capture the mouse. WASD move, E interact, Esc back. At the cabinet: F feeds credits, Space spins, C prints a ticket.
+Playable browser build on the same Limbo demo GitHub Pages address. Runs on the existing Godot 4.7.2 single-threaded WebGL 2 runtime; the launcher points to a versioned build pack so older cached copies don't overwrite it.
+
+- Keyboard and mouse: WASD to move, E to interact, and right-drag to look while seated.
+- Touchscreen: landscape is recommended. Drag in the lower left to walk, drag elsewhere to look, and tap USE. At the cabinet, tap POCKETS to pick a bill, ticket, or card, then tap the relevant physical slot.
+- All credits are fictional. Progress is stored in the browser and separate from earlier builds.
