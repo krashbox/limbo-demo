@@ -106,19 +106,28 @@ body {
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
+			<div id="status-text" style="position:absolute;left:0;right:0;bottom:16%;text-align:center;font:20px sans-serif;color:#e0e0e0">Loading... starting download (about 10 MB)</div>
 			<div id="status-notice"></div>
 		</div>
 
 		<script>
 (function(){
   const of=window.fetch.bind(window);
+  function say(t){const e=document.getElementById('status-text');if(e)e.textContent=t;}
   window.fetch=async function(u,o){
     const url=(typeof u==='string')?u:(u&&u.url)||'';
     if(/index\.wasm(\?|$)/.test(url)){
       const r=await of('index.wasm.gz');
       if(!r.ok) return r;
-      const ds=new Response(r.body.pipeThrough(new DecompressionStream('gzip')));
+      const total=+r.headers.get('content-length')||10084297;
+      const reader=r.body.getReader();const chunks=[];let got=0;
+      for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
+        say('Loading... downloading game '+Math.min(99,Math.round(100*got/total))+'%');
+        const pr=document.getElementById('status-progress');if(pr){pr.style.display='block';pr.max=total;pr.value=got;}}
+      say('Download done. Unpacking and starting engine, this can take 10-30 seconds...');
+      const ds=new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip')));
       const buf=await ds.arrayBuffer();
+      say('Starting engine...');
       return new Response(buf,{status:200,headers:{'Content-Type':'application/wasm','Content-Length':String(buf.byteLength)}});
     }
     return of(u,o);
